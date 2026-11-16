@@ -1,0 +1,19 @@
+{
+  "data": {
+    "seed": 0,
+    "problems": ["Min", "Majority1"],
+    "data_types": ["integer"],
+    "ns": [5, 10],
+    "examples": 2
+  },
+  "runs": [
+    {
+      "name": "gpt-5-mini_none",
+      "model": "openai/gpt-5-mini",
+      "params": {"reasoning_effort": "none"},
+      "max_concurrency": 4,
+      "num_retries": 3,
+      "rpm": 60
+    }
+  ]
+}

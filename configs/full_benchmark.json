@@ -1,0 +1,21 @@
+{
+  "data": {
+    "seed": 0,
+    "problems": "all",
+    "data_types": ["integer", "string", "integer_tuple", "string_tuple"],
+    "ns": [5, 10, 25, 50, 100, 200, 500, 1000],
+    "examples": 50
+  },
+  "runs": [
+    {
+      "name": "gpt-6-sol",
+      "model": "openai/gpt-6-sol",
+      "params": {"reasoning_effort": "none"},
+      "max_concurrency": 16,
+      "num_retries": 5,
+      "timeout": 600,
+      "rpm": 300,
+      "save_responses": false
+    }
+  ]
+}

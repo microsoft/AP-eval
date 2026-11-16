@@ -1,0 +1,649 @@
+{
+  "AllDuplicates": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "4f4787b3d062a619db2233ac50c4a4116a67e66c9272ac83e7e494453d7655e0"
+  },
+  "AllUnique": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "d6c428e24f5c1533bd0dfccdc1b84a3b63c12939f6d277f165d7d0c5d54b6682"
+  },
+  "ArgMin": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "c578558ae112fb965772e91db2e859725f77dd9c19bdf5aa05c8f380aed9689c"
+  },
+  "BinaryAddition": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "99b599ff7cf8ae20d9062ad61a77141a2cd029cbc32a8aa58c93ed1cddd82159"
+  },
+  "BinaryAnd": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "e0fa115156db1f62995913ff5ae0b6f2ed99f991ee7cd4a771b35f0a17f892be"
+  },
+  "BooleanFormulaValue": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "21e0130f5163e796ab54faef89c9c3e1b4bd65008a70845b8ff98e8ad04138d4"
+  },
+  "DAGReachability": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "477eacb342afff59e81c55d24c9a0c950a7554c38ce42b77706946d0bfb7480d"
+  },
+  "DictLookup": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "e9c1ede7e3416224f3fde518471b2b411780fd77b3fe67f9afc2d5f342af260a"
+  },
+  "Dyck1": {
+    "seed": 0,
+    "data_types": [
+      "string"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "09c5359bdb448766cab54b8c26d15dbcef7b20c40a2ba080a708cbff0deec8ac"
+  },
+  "Dyck2": {
+    "seed": 0,
+    "data_types": [
+      "string"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "a5c8636ea9d039eb31c155a42b9e1f232c3f1f1ba45f8889a42d23ea188a8a69"
+  },
+  "Equality": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "799813f8f71ca385ae6fade758be17799cb348beadb047dd273e07efd10bfdc4"
+  },
+  "FindUnique": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "ffde8e6f310dd183a96edd57d218e378765a14e3ad4eb34464a8b4dfd3794174"
+  },
+  "ForestDegreeAbove1": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "34c8d90973857cc973fd566f227d00dd6e570c814a5d60ab884f6fbf626b1fa0"
+  },
+  "ForestIsolatedNode": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "b1eb8c0ae2cabe66c94880368a9b17efc2df50b16a7a2ec1056f319dd285a3c2"
+  },
+  "HammingDistance": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "66e2000fa72ffbaa86a3c9155146c637d1cf339ec67ac6150c80c359476c144d"
+  },
+  "Index": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "904f30d42d0e55e12a57640d4428f45e809f2283d3dd663c0bde75dabf44abce"
+  },
+  "LargestDiff": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "e060cc423f7180090b42292385f1f03de151e1c46c91a5ae3216224fb3efa301"
+  },
+  "LongestIncreasingSubsequence": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "9c8c7abb716108e0ce0d6a3f32b8b639bde6904919c19f6abee69a585c1ad7a4"
+  },
+  "Majority1": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "b84e29031235b19129ea8d282862c821a2929307c995b084a5e20548bad7e6fd"
+  },
+  "Match2": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "integer_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "36470cb703ad11a9e7c9629a7e16ae73d55085373fc41a823f2b363f62ed6a6d"
+  },
+  "Match3": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "integer_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "1708db3993dcc8bfc3db95b78a65009cc8f4c4411ef8ce9b72c0be1606a958b1"
+  },
+  "Min": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "7aa99c27d304a92869f1a5042cc3425fa4f5c8447aaa3b01c1d678c3a1dde417"
+  },
+  "OneHopInduction": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "ca0efacbc82535e6e2d48eaae28881f020150e8f27e69f79ffb6e5fa18b9c6cb"
+  },
+  "Parity": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "7bbcc39329c8a94f5ea62a893a513f2bdd2bacacf91f25cc20b876cf2b67f25e"
+  },
+  "S5Word": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "5e3eb42c960facc51a4dcd02da44d99b4d4ff0be78ce60637dd7f00099be61b3"
+  },
+  "SetDisjoint": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "e8fccec9e9b8bd0684d06f8379bdc8aecf28b8ecfee732b831173e80b6533141"
+  },
+  "SortNext": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "d6e2db5baac1a3e8ade024409da51d45dfda34906ade1484add4fd5ada1e1b2b"
+  },
+  "SortedList": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "616dbd4a018430017ab90e499b67f800ec0e62ceba745b3f1cb4600ec8bd3989"
+  },
+  "SortedListDominance": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "integer_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "697a0734f727b24ae298ab2f06222172ca2b98c26bff2cb666b977619042f0c8"
+  },
+  "SubSequence": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "e4baa69037e6d0c1f23295a078f09ba0583f7dca56345a549487419c878f19f9"
+  },
+  "TargetInList": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "string",
+      "integer_tuple",
+      "string_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "69a40afe98ade7f34ebfbb06d5b122dc8ff1efedd7744e9d6a29bce0933317cf"
+  },
+  "TwoHopInduction": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "5b1fb473933d68660701a63948d62ec34151e4064bb24e3e198d38d22c2d5694"
+  },
+  "UniqueMode": {
+    "seed": 0,
+    "data_types": [
+      "integer"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "5ee5e663a6e925c53c68de139c01657cfcf68963114728e87d3b07f054c7d86d"
+  },
+  "UnsortedListDominance": {
+    "seed": 0,
+    "data_types": [
+      "integer",
+      "integer_tuple"
+    ],
+    "ns": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "examples": 50,
+    "sha256": "ea86e535f76c2a7f37a1518db8621041d7f41981067d15858299c11ce6f354ca"
+  }
+}
