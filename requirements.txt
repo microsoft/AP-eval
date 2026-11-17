@@ -1,5 +1,6 @@
 # Tested with Python 3.12 and the versions below.
-litellm>=1.76.1,<2
+# Excludes releases that were compromised on PyPI (1.82.7, 1.82.8, 1.107.0).
+litellm>=1.76.1,<2,!=1.82.7,!=1.82.8,!=1.107.0
 pydantic>=2.9,<3
 pandas>=2.2,<3
 numpy>=2.1,<3
