@@ -157,6 +157,49 @@ writes `scores.csv`, `summary.csv`, and `plots/` into each run directory.
 Requests that failed after all retries are reported as `api_errors` and excluded
 from accuracy; unparseable responses count as incorrect.
 
+## Included data and results
+
+The repository ships with the full benchmark dataset and one completed run, so
+you can inspect or reanalyze results without generating data or calling a model.
+
+### `data/`
+
+The output of `python data_generation.py --config configs/full_benchmark.json`:
+all 34 problems, seed 0, n in {5, 10, 25, 50, 100, 200, 500, 1000}, and 50
+examples per (problem, data type, n). That is 27,600 examples in total: 1,600 for
+problems supporting all four data types, 800 for those supporting two, and 400
+for integer-only problems. Each line of `data/<problem>.jsonl` is one example:
+
+```json
+{"id": "Min/integer/n=5/trial=0", "data": "List: [28, 25, 28, 15, 25]", "data_type": "integer", "expected_output": "15", "n": 5, "trial": 0}
+```
+
+True/False problems have IDs ending in `/true` or `/false`, marking the two
+halves of each trial pair. `data/manifest.json` records the settings and SHA-256
+of every file; regenerating with the same config reproduces them exactly. The
+hashes are of files with LF line endings, so if a checkout converts them to CRLF
+(e.g. git `core.autocrlf`), `run_experiments.py` will reject them; restore LF
+endings or regenerate the data.
+
+### `results/gpt-6-sol/`
+
+One run of the full benchmark on `openai/gpt-6-sol` (`gpt-6-sol_2026-09-22`)
+with `reasoning_effort: "none"`, using the run settings in
+`configs/full_benchmark.json`. It was run with `"save_responses": false`, so
+records store the extracted answer but not the raw response text.
+
+| File | Contents |
+|---|---|
+| `run.json` | Model and params, plus the config and data manifest entries for each of the 6 invocations that completed the run |
+| `<problem>.jsonl` | One record per API attempt (27,601 in total: one rate-limited attempt, later retried successfully) |
+| `scores.csv` | One row per example (27,600): ID, problem, data type, n, trial, expected and extracted answer, `api_error`, `is_correct`, reasoning tokens |
+| `summary.csv` | One row per (problem, data type, n) (552): example count, `api_errors`, number scored, `accuracy`, its standard error `accuracy_sem`, and mean reasoning tokens |
+
+Every example has a successful response (no `api_errors`), and overall accuracy
+is 83.1% (22,935 / 27,600). The accuracy-vs-n plots are not included; run
+`python results_analysis.py results/gpt-6-sol` to regenerate them along with
+`scores.csv` and `summary.csv`.
+
 ## Hooks
 
 A hook is a Python module with `litellm_params(run) -> dict`. The returned values
@@ -208,6 +251,7 @@ Do not rely on this benchmark for healthcare, legal, financial, or other high-im
 
 #### Dataset Contents
 Examples are generated on demand; dataset size depends on the selected tasks, input sizes, datatypes, and trial budget.
+The repository includes the full benchmark dataset (27,600 examples in `data/`) and the results of one model run (`results/gpt-6-sol/`); see [Included data and results](#included-data-and-results).
 Each example contains synthetic input, an automatically computed answer, and basic generation metadata.
 Answers are Boolean, numeric, or text-valued, depending on the task.
 
