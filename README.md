@@ -335,8 +335,11 @@ If training or tuning, use disjoint splits and keep duplicate inputs and paired 
 When running the benchmark, take care to estimate API costs and set up billing limits to avoid overspending.
 
 ### License
-The repository uses the MIT License. 
+The code in this repository is released under the MIT License (see `LICENSE`).
 Nothing disclosed here, including the Out of Scope Uses section, should be interpreted as or deemed a restriction or modification to the license the code is released under.
+
+The `data/` and `results/` directories are released under the CDLA-2.0 License (https://cdla.dev/permissive-2-0/; see `data/LICENSE` and `results/LICENSE`).
+
 This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is subject to and must follow Microsoft's Trademark & Brand Guidelines. Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion or imply Microsoft sponsorship. Any use of third-party trademarks or logos are subject to those third-party's policies.
 
 ### Contact
