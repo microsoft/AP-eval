@@ -26,6 +26,10 @@ class LongestIncreasingSubsequenceProblem(BaseProblem):
     def _field_description(self, data_type: str) -> str:
         return "The length of the longest strictly increasing subsequence."
 
+    def _possible_answer_count(self, n: int, data_type: str) -> int:
+        low, high = self.int_range(n)
+        return min(n, high - low + 1)
+
     @staticmethod
     def _lis_length(lst: list[int]) -> int:
         """Patience sorting, O(n log n)."""

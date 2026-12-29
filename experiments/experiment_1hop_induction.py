@@ -37,6 +37,10 @@ class HopInductionProblem(BaseProblem):
     alphabet_size: ClassVar[int] = 10
     none_fraction: ClassVar[float] = 0.2
 
+    def _possible_answer_count(self, n: int, data_type: str) -> int:
+        # Both successful lookup values and the "None" answer are possible.
+        return self.alphabet_size + 1
+
     def generate(self, data_type: str, n: int, examples: int) -> pd.DataFrame:
         if n < 2 * self.hops + 1:
             raise ValueError(f"{self.name} needs n >= {2 * self.hops + 1}")

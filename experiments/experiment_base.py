@@ -10,7 +10,7 @@ import json
 import random
 import string
 from abc import ABC, abstractmethod
-from typing import Any, ClassVar
+from typing import Any, ClassVar, Literal
 
 import pandas as pd
 from pydantic import BaseModel
@@ -18,6 +18,7 @@ from pydantic import BaseModel
 from utils import DATA_COLUMNS, DataType
 
 Element = int | str | tuple[int, int] | tuple[str, str]
+AnswerCount = int | Literal["unbounded"]
 
 
 def _escape_braces(text: str) -> str:
@@ -115,6 +116,35 @@ Fill in the field as follows:
     @property
     def is_boolean(self) -> bool:
         return self.response_format.model_fields[self.answer_field].annotation is bool
+
+    def possible_answer_count(self, n: int, data_type: DataType | str) -> AnswerCount:
+        """Count distinct output values across generated inputs of this size/type.
+
+        Accept benchmark sizes (integers >= 5) and supported datatypes.
+        Return "unbounded" for an output domain with no finite bound.
+        """
+        if not isinstance(n, int) or isinstance(n, bool) or n < 5:
+            raise ValueError("n must be an integer >= 5")
+        dtype = DataType(data_type)
+        if dtype not in self.data_types:
+            raise ValueError(f"Unsupported {self.name} datatype: {dtype.value}")
+        return self._possible_answer_count(n, dtype.value)
+
+    def _possible_answer_count(self, n: int, data_type: str) -> AnswerCount:
+        if self.is_boolean:
+            return 2
+        raise NotImplementedError(f"{self.name} must define its possible answer count")
+
+    def _element_answer_count(self, n: int, data_type: str) -> int:
+        """Size of the default random-element domain, including tuple products."""
+        if data_type in ("integer", "integer_tuple"):
+            low, high = self.int_range(n)
+            count = high - low + 1
+        elif data_type in ("string", "string_tuple"):
+            count = sum(len(string.ascii_lowercase) ** length for length in range(1, 6))
+        else:
+            raise ValueError(f"Unsupported datatype: {data_type}")
+        return count ** 2 if data_type.endswith("_tuple") else count
 
     def get_prompt(self, data_type: DataType | str) -> str:
         """Return the prompt template for a datatype; fill it with ``.format(data=...)``.

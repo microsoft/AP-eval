@@ -25,6 +25,9 @@ class HammingDistanceProblem(BaseProblem):
     def _field_description(self, data_type: str) -> str:
         return "The number of positions where the two lists differ."
 
+    def _possible_answer_count(self, n: int, data_type: str) -> int:
+        return n + 1
+
     def generate_example(self, n: int, data_type: str) -> tuple[str, int]:
         lst1 = [random.randint(0, 1) for _ in range(n)]
         lst2 = [random.randint(0, 1) for _ in range(n)]

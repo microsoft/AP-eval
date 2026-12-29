@@ -92,6 +92,65 @@ def test_groups_do_not_depend_on_other_requested_groups():
     pd.testing.assert_frame_equal(alone, together[together["id"].isin(alone["id"])].reset_index(drop=True))
 
 
+@pytest.mark.parametrize("n", [5, 12, 1000])
+@pytest.mark.parametrize("problem_name", list(get_problem_registry()))
+def test_possible_answer_counts(problem_name, n):
+    problem = get_problem(problem_name)
+    for dtype in problem.data_types:
+        if problem.is_boolean:
+            expected = 2
+        elif problem_name in ("Min", "ArgMin", "LongestIncreasingSubsequence"):
+            expected = n
+        elif problem_name == "HammingDistance":
+            expected = n + 1
+        elif problem_name == "LargestDiff":
+            expected = 2 * n + 1
+        elif problem_name in ("OneHopInduction", "TwoHopInduction"):
+            expected = 11
+        elif problem_name in ("DictLookup", "FindUnique", "Index", "SortNext"):
+            scalar = 2 * n + 1 if dtype.value.startswith("integer") else 12_356_630
+            expected = scalar ** 2 if dtype.value.endswith("_tuple") else scalar
+        else:
+            pytest.fail(f"Missing answer-count expectation for {problem_name}")
+        assert problem.possible_answer_count(n, dtype) == expected
+        assert problem.possible_answer_count(n, dtype.value) == expected
+
+
+@pytest.mark.parametrize("n", [0, -1, 4, 5.5, True, "5", None])
+def test_possible_answer_count_rejects_invalid_size(n):
+    with pytest.raises(ValueError, match="n must be an integer >= 5"):
+        get_problem("ArgMin").possible_answer_count(n, "integer")
+
+
+@pytest.mark.parametrize("data_type", ["string", "invalid"])
+def test_possible_answer_count_rejects_unsupported_datatype(data_type):
+    with pytest.raises(ValueError):
+        get_problem("Min").possible_answer_count(5, data_type)
+
+
+def test_possible_answer_counts_follow_generator_settings():
+    class NarrowIndex(get_problem("Index").__class__):
+        def int_range(self, n):
+            return 100, 100 + n
+
+    class SmallAlphabet(get_problem("TwoHopInduction").__class__):
+        alphabet_size = 6
+
+    assert NarrowIndex().possible_answer_count(5, "integer") == 6
+    assert NarrowIndex().possible_answer_count(5, "integer_tuple") == 36
+    assert SmallAlphabet().possible_answer_count(5, "integer") == 7
+
+
+def test_non_boolean_answer_count_must_be_explicit():
+    from experiments.experiment_base import BaseProblem
+
+    class Uncounted(get_problem("Index").__class__):
+        _possible_answer_count = BaseProblem._possible_answer_count
+
+    with pytest.raises(NotImplementedError, match="must define its possible answer count"):
+        Uncounted().possible_answer_count(5, "integer")
+
+
 def test_seed_changes_examples():
     first = data_generation.generate_problem_data("Min", ["integer"], [25], 3, seed=0)
     second = data_generation.generate_problem_data("Min", ["integer"], [25], 3, seed=1)

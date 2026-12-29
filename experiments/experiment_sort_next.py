@@ -28,6 +28,9 @@ class SortNextProblem(BaseProblem):
     def _field_description(self, data_type: str) -> str:
         return "The next item, expressed as a single string."
 
+    def _possible_answer_count(self, n: int, data_type: str) -> int:
+        return self._element_answer_count(n, data_type)
+
     def _pool(self, n: int, data_type: str) -> list:
         """Return n // 4 + 1 distinct values, so each occurs about four times in a list of n."""
         count = n // 4 + 1

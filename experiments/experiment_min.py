@@ -22,6 +22,10 @@ class MinProblem(BaseProblem):
     def _field_description(self, data_type: str) -> str:
         return "The minimum value in the list."
 
+    def _possible_answer_count(self, n: int, data_type: str) -> int:
+        # Upper bound on distinct candidates within an input.
+        return n
+
     def random_int(self, n: int) -> int:
         """Positive integers from a Gaussian with mean 5n and sd n.
 

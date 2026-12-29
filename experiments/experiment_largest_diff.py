@@ -25,6 +25,10 @@ class LargestDiffProblem(BaseProblem):
     def _field_description(self, data_type: str) -> str:
         return "The maximum positive difference list[j] - list[i] where j > i, or 0 if none exists."
 
+    def _possible_answer_count(self, n: int, data_type: str) -> int:
+        low, high = self.int_range(n)
+        return high - low + 1
+
     @staticmethod
     def _largest_diff(lst: list[int]) -> int:
         smallest, best = lst[0], 0

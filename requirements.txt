@@ -1,6 +1,7 @@
 # Tested with Python 3.12 and the versions below.
-# Excludes releases that were compromised on PyPI (1.82.7, 1.82.8, 1.107.0).
-litellm>=1.76.1,<2,!=1.82.7,!=1.82.8,!=1.107.0
+# 1.108.4+ knows the gpt-6 models accept reasoning_effort, and is past the
+# releases that were compromised on PyPI (1.82.7, 1.82.8, 1.107.0).
+litellm>=1.108.4,<2
 pydantic>=2.9,<3
 pandas>=2.2,<3
 numpy>=2.1,<3

@@ -159,8 +159,9 @@ from accuracy; unparseable responses count as incorrect.
 
 ## Included data and results
 
-The repository ships with the full benchmark dataset and one completed run, so
-you can inspect or reanalyze results without generating data or calling a model.
+The repository ships with the full benchmark dataset and completed runs of nine
+models, so you can inspect or reanalyze results without generating data or
+calling a model.
 
 ### `data/`
 
@@ -181,24 +182,43 @@ hashes are of files with LF line endings, so if a checkout converts them to CRLF
 (e.g. git `core.autocrlf`), `run_experiments.py` will reject them; restore LF
 endings or regenerate the data.
 
-### `results/gpt-6-sol/`
+### `results/*`
 
-One run of the full benchmark on `openai/gpt-6-sol` (`gpt-6-sol_2026-09-22`)
-with `reasoning_effort: "none"`, using the run settings in
-`configs/full_benchmark.json`. It was run with `"save_responses": false`, so
-records store the extracted answer but not the raw response text.
+Full-benchmark runs of nine models, all with no reasoning:
+- `gpt-6.1-terra`
+- `gpt-6-sol`
+- `gpt-6-luna`
+- `gemma-4-31b`
+- `kimi-k2.6`
+- `deepseek-v4-pro`
+- `deepseek-v4.1-flash`
+- `grok-4.3`
+- `qwen3.8-27b`
+
+The `configs/full_benchmark.json` file defines the runs for these models using public provider APIs.
+
+Each run directory includes the following files:
 
 | File | Contents |
 |---|---|
-| `run.json` | Model and params, plus the config and data manifest entries for each of the 6 invocations that completed the run |
-| `<problem>.jsonl` | One record per API attempt (27,601 in total: one rate-limited attempt, later retried successfully) |
+| `run.json` | Model and params, plus config and data manifest entries |
+| `<problem>.jsonl` | One record per API attempt, including retries |
 | `scores.csv` | One row per example (27,600): ID, problem, data type, n, trial, expected and extracted answer, `api_error`, `is_correct`, reasoning tokens |
 | `summary.csv` | One row per (problem, data type, n) (552): example count, `api_errors`, number scored, `accuracy`, its standard error `accuracy_sem`, and mean reasoning tokens |
 
-Every example has a successful response (no `api_errors`), and overall accuracy
-is 83.1% (22,935 / 27,600). The accuracy-vs-n plots are not included; run
-`python results_analysis.py results/gpt-6-sol` to regenerate them along with
-`scores.csv` and `summary.csv`.
+The top level of `results/` also has the cross-model report written by `python results_analysis.py --report`:
+
+| File | Contents |
+|---|---|
+| `summary_all.csv` | Every run's `summary.csv` combined, with a `model` column |
+| `normalized_accuracy_by_n.png` | Average normalized accuracy against n, one line per model |
+| `normalized_accuracy_heatmap_at_max_n.png` | Normalized accuracy by problem and model at the largest n |
+| `normalized_accuracy_heatmaps.png` | Normalized accuracy by problem and n, one panel per model |
+
+Normalized accuracy corrects for guessing: with K possible answers for a
+problem at a given n and data type (2 for True/False problems), it is
+`max(0, (accuracy - 1/K) / (1 - 1/K))`, so 0 means no better than a uniform
+guess. Each figure averages it over data types (and the line plot over problems).
 
 ## Hooks
 
@@ -215,6 +235,10 @@ write `_task` and `_field_description` for the prompt; and implement
 `generate_example` (or `generate_pair` for True/False problems). Register it in
 `_PROBLEM_MODULES` in `utils.py`, then run `python example_prompts.py` to update
 `example_prompts.md`.
+
+Problems with non-Boolean answers must also implement
+`_possible_answer_count(n, data_type)`, returning the number of distinct answers
+the generator can produce, or `"unbounded"`; True/False problems inherit 2.
 
 `BaseProblem` supplies shared defaults that any problem can override in its own
 file: the prompt layout (`prompt_template`) and shared wording, random values
@@ -251,7 +275,7 @@ Do not rely on this benchmark for healthcare, legal, financial, or other high-im
 
 #### Dataset Contents
 Examples are generated on demand; dataset size depends on the selected tasks, input sizes, datatypes, and trial budget.
-The repository includes the full benchmark dataset (27,600 examples in `data/`) and the results of one model run (`results/gpt-6-sol/`); see [Included data and results](#included-data-and-results).
+The repository includes the full benchmark dataset (27,600 examples in `data/`) and full-benchmark results for nine models (`results/`); see [Included data and results](#included-data-and-results).
 Each example contains synthetic input, an automatically computed answer, and basic generation metadata.
 Answers are Boolean, numeric, or text-valued, depending on the task.
 

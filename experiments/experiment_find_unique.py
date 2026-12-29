@@ -26,6 +26,9 @@ class FindUniqueProblem(BaseProblem):
     def _field_description(self, data_type: str) -> str:
         return "The element that appears exactly once, expressed as a single string."
 
+    def _possible_answer_count(self, n: int, data_type: str) -> int:
+        return self._element_answer_count(n, data_type)
+
     def generate_example(self, n: int, data_type: str) -> tuple[str, object]:
         pool = self.distinct_elements(data_type, n, n)
         unique = pool[0]

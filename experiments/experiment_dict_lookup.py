@@ -25,6 +25,9 @@ class DictLookupProblem(BaseProblem):
     def _field_description(self, data_type: str) -> str:
         return "The value associated with the given key, expressed as a single string."
 
+    def _possible_answer_count(self, n: int, data_type: str) -> int:
+        return self._element_answer_count(n, data_type)
+
     def generate_example(self, n: int, data_type: str) -> tuple[str, object]:
         # Keys and values share one distribution, so values also look like keys.
         dictionary: dict = {}

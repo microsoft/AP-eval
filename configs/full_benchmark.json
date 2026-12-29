@@ -16,6 +16,86 @@
       "timeout": 600,
       "rpm": 300,
       "save_responses": false
+    },
+    {
+      "name": "gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "params": {"reasoning_effort": "none"},
+      "max_concurrency": 16,
+      "num_retries": 5,
+      "timeout": 600,
+      "rpm": 300,
+      "save_responses": false
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "model": "openai/gpt-6.1-terra",
+      "params": {"reasoning_effort": "none"},
+      "max_concurrency": 16,
+      "num_retries": 5,
+      "timeout": 600,
+      "rpm": 300,
+      "save_responses": false
+    },
+    {
+      "name": "kimi-k2.6",
+      "model": "moonshot/kimi-k2.6",
+      "params": {"extra_body": {"thinking": {"type": "disabled"}}},
+      "max_concurrency": 16,
+      "num_retries": 5,
+      "timeout": 600,
+      "rpm": 300,
+      "save_responses": false
+    },
+    {
+      "name": "deepseek-v4-pro",
+      "model": "deepseek/deepseek-v4-pro",
+      "params": {"extra_body": {"thinking": {"type": "disabled"}}},
+      "max_concurrency": 16,
+      "num_retries": 5,
+      "timeout": 600,
+      "rpm": 300,
+      "save_responses": false
+    },
+    {
+      "name": "deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-flash",
+      "params": {"extra_body": {"thinking": {"type": "disabled"}}},
+      "max_concurrency": 16,
+      "num_retries": 5,
+      "timeout": 600,
+      "rpm": 300,
+      "save_responses": false
+    },
+    {
+      "name": "grok-4.3",
+      "model": "xai/grok-4.3",
+      "params": {"reasoning_effort": "none"},
+      "max_concurrency": 16,
+      "num_retries": 5,
+      "timeout": 600,
+      "rpm": 300,
+      "save_responses": false
+    },
+    {
+      "name": "qwen3.8-27b",
+      "model": "deepinfra/Qwen/Qwen3.8-27B",
+      "params": {"reasoning_effort": "none"},
+      "max_concurrency": 16,
+      "num_retries": 5,
+      "timeout": 600,
+      "rpm": 300,
+      "save_responses": false
+    },
+    {
+      "name": "gemma-4-31b",
+      "model": "deepinfra/google/gemma-4-31B-it",
+      "params": {"reasoning_effort": "none"},
+      "max_concurrency": 16,
+      "num_retries": 5,
+      "timeout": 600,
+      "rpm": 300,
+      "save_responses": false
     }
   ]
 }

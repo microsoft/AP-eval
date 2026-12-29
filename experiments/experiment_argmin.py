@@ -25,6 +25,9 @@ class ArgMinProblem(BaseProblem):
     def _field_description(self, data_type: str) -> str:
         return "The 0-based index of the first occurrence of the minimum value in the list."
 
+    def _possible_answer_count(self, n: int, data_type: str) -> int:
+        return n
+
     def random_int(self, n: int) -> int:
         return MinProblem.random_int(self, n)  # the same positive values as Min
 
