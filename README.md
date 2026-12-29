@@ -1,11 +1,37 @@
-# AP-eval
+# AP-eval: a language model benchmark for basic algorithmic capabilities
 
-AP-eval (algorithmic primitives) is a set of synthetic problems for testing how
-LLM accuracy scales with input size on basic algorithmic tasks.
+This benchmark measures the ability of LLMs to solve 34 basic algorithmic tasks (algorithmic primitives) as the task sizes increase. These algorithmic primitives capture the fundamental computational capabilities of a language model that underlie more complex reasoning tasks. Examples include simple tasks like Min (find the smallest integer in a list) and Majority (check if a list has more 1s than 0s) as well as more complex tasks like DAG Reachability (check whether a DAG contains an s-t path) and Boolean Formula Value (evaluate a Boolean formula). We scale these tasks to quantify the computational capacity of a model. AP-eval is primarily designed to test single-token capabilities (i.e., no reasoning), as reasoning introduces a variable amount of compute, which may differ across models and instances. However, AP-eval can also be used to measure reasoning efficiency.
 
-The pipeline has three steps: generate examples, run models, and analyze results.
-Every model call goes through [LiteLLM](https://docs.litellm.ai/docs/providers),
-so any provider it supports works.
+## Benchmark overview
+
+A complete list of the 34 benchmark tasks can be found below. We define input size n in terms of each problem, e.g., list length for Min and edge count for DAG Reachability. The full benchmark uses eight sizes n from 5 to 1,000 and generates 50 examples for each supported combination of problem, data type, and size, for a total of 27,600 task instances. For problems that support multiple data types, we test integers, strings, and tuples of those values.
+
+We generate inputs and their expected answers programmatically. We design instances to be challenging, avoiding easy shortcuts and forcing models to truly solve the task.
+
+To make tasks with true/false answers and hundreds of possible answers comparable, we normalize by the random guessing accuracy 1/K (where K is the size of the answer space), yielding a normalized accuracy where 0 is no better than random guessing and 1 is perfect.
+
+## Results
+Models by average normalized accuracy across the full benchmark (n=5 to 1000), all with reasoning disabled:
+| Rank | Model | Normalized accuracy |
+|---:|---|---:|
+| 1 | gpt-6.1-terra | 80.6% |
+| 2 | gpt-6-sol | 72.6% |
+| 3 | gemma-4-31b | 59.8% |
+| 4 | gpt-6-luna | 58.6% |
+| 5 | deepseek-v4.1-flash | 54.9% |
+| 6 | kimi-k2.6 | 54.5% |
+| 7 | qwen3.8-27b | 53.1% |
+| 8 | deepseek-v4-pro | 52.9% |
+| 9 | grok-4.3 | 50.2% |
+
+Average normalized accuracy across tasks drops from 70-95% at n=5 to 30-60% at n=1000 for models up to GPT 6.1 Terra:
+
+![Normalized accuracy by n for each model](results/normalized_accuracy_by_n.png)
+
+For the most challenging tasks, even the largest models do no better than guessing at n=1000:
+
+![Normalized accuracy at n=1000 for each model and task](results/normalized_accuracy_heatmap_at_max_n.png)
+
 
 ## Setup
 

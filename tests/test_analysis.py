@@ -3,7 +3,7 @@ import json
 import pandas as pd
 import pytest
 
-from results_analysis import analyze_run, extract_answer, is_correct, latest_records
+from results_analysis import analyze_run, extract_answer, is_correct, latest_records, normalized_accuracy_table
 
 
 def record(id_, error=None, content='{"min": 1}', **extra):
@@ -102,3 +102,18 @@ def test_analyze_run_excludes_api_errors_from_accuracy(tmp_path):
     assert row["mean_reasoning_tokens"] == 10
     assert (run_dir / "plots" / "Min_integer.png").exists()
     assert len(pd.read_csv(run_dir / "scores.csv")) == 5
+
+
+def test_normalized_accuracy_table_ranks_models_by_mean_over_n(tmp_path):
+    # Parity is True/False (K = 2): normalized = 2 * accuracy - 1, floored at 0.
+    rows = [("A", 5, 1.0), ("A", 10, 0.5), ("B", 5, 0.9), ("B", 10, 0.9)]
+    path = tmp_path / "summary_all.csv"
+    pd.DataFrame(
+        [{"model": m, "problem": "Parity", "data_type": "integer", "n": n, "accuracy": a} for m, n, a in rows]
+    ).to_csv(path, index=False)
+    assert normalized_accuracy_table(path).splitlines() == [
+        "| Rank | Model | Normalized accuracy |",
+        "|---:|---|---:|",
+        "| 1 | B | 80.0% |",
+        "| 2 | A | 50.0% |",
+    ]

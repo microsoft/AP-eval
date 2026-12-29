@@ -15,7 +15,9 @@ Usage: python results_analysis.py [RUN_DIR ...] [--results-dir results] [--no-pl
        python results_analysis.py --report [--results-dir results] [--no-plots]
 With no RUN_DIR, every run under ``--results-dir`` is analyzed.
 Use --report to combine existing run summaries and generate normalized model
-comparisons instead of rescoring runs. --no-plots skips figures in either mode.
+comparisons instead of rescoring runs; it also prints a Markdown table of each
+model's normalized accuracy averaged over all n. --no-plots skips figures in
+either mode.
 """
 
 import argparse
@@ -501,6 +503,22 @@ def _plot_normalized_accuracy_heatmaps(csv_path, output_path, *, panel_by: str) 
     return averages
 
 
+def normalized_accuracy_table(csv_path) -> str:
+    """Return a Markdown table of each model's normalized accuracy averaged over all N, best first.
+
+    Each model's score is the mean of its per-N averages, the same value that
+    orders the by-N plot's legend. Models with no measured accuracy go last.
+    """
+    averages = compute_normalized_average_accuracy_at_each_n(csv_path)
+    models = _descending(averages, "model", "normalized_average_accuracy", sorted(averages["model"].unique()))
+    scores = averages.groupby("model")["normalized_average_accuracy"].mean()
+    lines = ["| Rank | Model | Normalized accuracy |", "|---:|---|---:|"]
+    for rank, model in enumerate(models, 1):
+        score = scores[model]
+        lines.append(f"| {rank} | {model} | {'n/a' if pd.isna(score) else f'{100 * score:.1f}%'} |")
+    return "\n".join(lines)
+
+
 def generate_report(
     results_dir: str | Path = "results", *, plots: bool = True,
 ) -> pd.DataFrame:
@@ -530,6 +548,7 @@ if __name__ == "__main__":
         if args.run_dirs:
             parser.error("--report uses --results-dir and does not accept run directories")
         generate_report(args.results_dir, plots=not args.no_plots)
+        print(normalized_accuracy_table(args.results_dir / "summary_all.csv"))
     else:
         run_dirs = args.run_dirs or sorted(p.parent for p in args.results_dir.glob("*/run.json"))
         if not run_dirs:
