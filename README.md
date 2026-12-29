@@ -1,6 +1,6 @@
 # AP-eval: a language model benchmark for basic algorithmic capabilities
 
-This benchmark measures the ability of LLMs to solve 34 basic algorithmic tasks (algorithmic primitives) as the task sizes increase. These algorithmic primitives capture the fundamental computational capabilities of a language model that underlie more complex reasoning tasks. Examples include simple tasks like Min (find the smallest integer in a list) and Majority (check if a list has more 1s than 0s) as well as more complex tasks like DAG Reachability (check whether a DAG contains an s-t path) and Boolean Formula Value (evaluate a Boolean formula). We scale these tasks to quantify the computational capacity of a model. AP-eval is primarily designed to test single-token capabilities (i.e., no reasoning), as reasoning introduces a variable amount of compute, which may differ across models and instances. However, AP-eval can also be used to measure reasoning efficiency.
+This benchmark measures the ability of LLMs to solve 34 basic algorithmic tasks (algorithmic primitives) as the task sizes increase. These algorithmic primitives capture the fundamental computational capabilities of a language model that underlie more complex reasoning tasks. Examples include simple tasks like Min (find the smallest integer in a list) and Majority (check if a list has more 1s than 0s) as well as more complex tasks like DAG Reachability (check whether a DAG contains an s-t path) and Boolean Formula Value (evaluate a Boolean formula). We scale these tasks to quantify the computational capacity of a model. AP-eval is primarily designed to test single-token capabilities (i.e., no reasoning), as reasoning introduces a variable amount of compute, which may differ across models and instances.
 
 ## Benchmark overview
 
@@ -32,6 +32,17 @@ For the most challenging tasks, even the largest models do no better than guessi
 
 ![Normalized accuracy at n=1000 for each model and task](results/normalized_accuracy_heatmap_at_max_n.png)
 
+## Citation
+
+```
+@misc{chandrasekaran2026apeval,
+  author       = {Chandrasekaran, Nirupama and Tomlinson, Kiran and Schnabel, Tobias and Neville, Jennifer},
+  title        = {{AP-eval}: Evaluating Algorithmic Primitives at Scale},
+  year         = {2026},
+  howpublished = {\url{https://github.com/microsoft/AP-eval}},
+  note         = {GitHub repository, Microsoft Research}
+}
+```
 
 ## Setup
 
