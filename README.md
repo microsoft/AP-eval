@@ -64,6 +64,7 @@ python data_generation.py                 # writes data/<problem>.jsonl and data
 python run_experiments.py --dry-run       # how many requests would be sent
 python run_experiments.py                 # call the model(s); safe to rerun after crashes / errors
 python results_analysis.py                # scores, summary, and plots per run
+python results_analysis.py --report       # cross-model plots and summary
 ```
 
 `data_generation.py` and `run_experiments.py` take `--config` (default
