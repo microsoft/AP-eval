@@ -330,6 +330,14 @@ def compute_normalized_average_accuracy_at_each_n(csv_path) -> pd.DataFrame:
     )
 
 
+def _save_report_figure(figure: Figure, output_path) -> None:
+    """Save a report figure as PNG at ``output_path`` and as a PDF alongside it, tightly cropped."""
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(output_path, dpi=150, format="png", bbox_inches="tight")
+    figure.savefig(output_path.with_suffix(".pdf"), format="pdf", bbox_inches="tight")
+
+
 def _descending(frame: pd.DataFrame, key: str, value: str, keys: list) -> list:
     """Order ``keys`` by the mean of ``value`` per ``key``, descending; unmeasured keys go last."""
     means = frame.groupby(key)[value].mean().reindex(keys)
@@ -337,7 +345,7 @@ def _descending(frame: pd.DataFrame, key: str, value: str, keys: list) -> list:
 
 
 def plot_normalized_average_accuracy_at_each_n(csv_path, output_path) -> pd.DataFrame:
-    """Save all models' normalized accuracy curves in one PNG; return averages.
+    """Save all models' normalized accuracy curves as a PNG and PDF; return averages.
 
     Use a logarithmic N axis labeled at each measured N, and one line per
     measured model, with the legend ordered best to worst by mean normalized
@@ -374,14 +382,12 @@ def plot_normalized_average_accuracy_at_each_n(csv_path, output_path) -> pd.Data
         axis.grid(color="0.85", linewidth=0.8)
         axis.set_axisbelow(True)
         figure.legend(title="Model", loc="outside right center", frameon=False, fontsize=14)
-        output_path = Path(output_path)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        figure.savefig(output_path, dpi=150, format="png")
+        _save_report_figure(figure, output_path)
     return averages
 
 
 def plot_normalized_accuracy_heatmaps_by_model(csv_path, output_path) -> pd.DataFrame:
-    """Save problem-by-N heatmaps for all models in one PNG; return cell means.
+    """Save problem-by-N heatmaps for all models as a PNG and PDF; return cell means.
 
     Normalize each CSV row before averaging across data types, with equal
     weight per measured row. Return model, problem, n, and
@@ -460,17 +466,19 @@ def _plot_normalized_accuracy_heatmaps(csv_path, output_path, *, panel_by: str) 
         figure.suptitle("Normalized Accuracy by Problem and Input Size")
     axes = figure.subplots(rows, columns, squeeze=False)
     cmap = colormaps["Blues"].with_extremes(bad="0.85")
+    any_missing = False
     for axis, (panel, group) in zip(axes.flat, panels):
         table = group.pivot(
             index="problem", columns=column, values="normalized_average_accuracy",
         ).reindex(index=problems, columns=column_values)
+        any_missing = any_missing or table.isna().to_numpy().any()
         axis.imshow(
             np.ma.masked_invalid(table.to_numpy(dtype=float)),
             cmap=cmap, vmin=0, vmax=1, aspect="auto", interpolation="nearest",
         )
         axis.set_title(
             str(panel) if panel_by == "model"
-            else f"Normalized accuracy by task at $n$ = {panel:g}"
+            else f"Normalized accuracy (%) by task at $n$ = {panel:g}"
         )
         axis.set_xlabel("N" if column == "n" else "Model")
         axis.set_ylabel("Problem")
@@ -494,12 +502,10 @@ def _plot_normalized_accuracy_heatmaps(csv_path, output_path, *, panel_by: str) 
         axis.set_visible(False)
     figure.colorbar(
         axes.flat[0].images[0], ax=list(axes.flat[:len(panels)]),
-        label="Average normalized accuracy (gray = missing)",
+        label="Average normalized accuracy" + (" (gray = missing)" if any_missing else ""),
         format=PercentFormatter(xmax=1, decimals=0), shrink=0.5,
     )
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(output_path, dpi=150, format="png")
+    _save_report_figure(figure, output_path)
     return averages
 
 
